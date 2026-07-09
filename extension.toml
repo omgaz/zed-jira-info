@@ -1,0 +1,27 @@
+id = "jira-info"
+name = "JIRA Info"
+description = "Shows JIRA issue information in Zed."
+version = "0.1.0"
+schema_version = 1
+authors = ["omgaz <omgaz@users.noreply.github.com>"]
+repository = "https://github.com/omgaz/zed-jira-info"
+
+[language_servers.jira-info]
+name = "JIRA Info"
+languages = [
+  "JavaScript",
+  "TypeScript",
+  "TSX",
+  "Rust",
+  "Python",
+  "Go",
+  "Java",
+  "C",
+  "C++",
+  "Ruby",
+  "PHP",
+  "JSON",
+  "YAML",
+  "Markdown",
+  "Plain Text",
+]

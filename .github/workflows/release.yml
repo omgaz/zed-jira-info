@@ -1,0 +1,39 @@
+name: Release server
+
+# Cuts a GitHub release and attaches the built LSP server (dist/server.js)
+# whenever a version tag is pushed. The Zed extension downloads this asset at
+# runtime, so this is how server changes reach users.
+#
+#   npm run release        # bumps package.json, commits, tags
+#   git push --follow-tags # pushes the tag -> triggers this workflow
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write # needed to create the release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+
+      - name: Create release with server + auth assets
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/server.js
+            dist/auth-cli.js
+          generate_release_notes: true

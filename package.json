@@ -1,0 +1,28 @@
+{
+  "name": "zed-jira-info",
+  "version": "0.1.0",
+  "description": "LSP server for the zed-jira-info Zed extension. Shows Jira issue information in the Zed editor.",
+  "license": "MIT",
+  "main": "dist/server.js",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "clean": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\"",
+    "build": "npm run clean && esbuild src/server.ts src/auth-cli.ts --bundle --platform=node --format=cjs --outdir=dist",
+    "typecheck": "tsc -p . --noEmit",
+    "watch": "esbuild src/server.ts src/auth-cli.ts --bundle --platform=node --format=cjs --outdir=dist --watch",
+    "auth": "npm run build && node dist/auth-cli.js",
+    "release": "npm version patch && git push --follow-tags"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "esbuild": "^0.28.1",
+    "typescript": "^6.0.3",
+    "vscode-languageserver": "^9.0.1",
+    "vscode-languageserver-textdocument": "^1.0.12"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

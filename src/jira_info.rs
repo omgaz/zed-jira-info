@@ -3,8 +3,8 @@ use zed_extension_api::{self as zed, Result};
 
 /// This extension doesn't do anything on its own — it just tells Zed how to
 /// launch the Node LSP server, which does the real work: scanning open buffers
-/// for `#`-prefixed JIRA ticket IDs (e.g. `#AP-123`) and answering hover
-/// requests with the ticket title/status fetched from the Jira REST API.
+/// for JIRA ticket IDs (e.g. `AP-123`) and answering hover requests with the
+/// ticket title/status fetched from the Jira REST API.
 ///
 /// The server is distributed as a `server.js` asset on this repo's GitHub
 /// releases and downloaded at runtime (see `language_server_command`), because

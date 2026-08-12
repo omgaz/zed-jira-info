@@ -15,8 +15,14 @@ import {
   buildAuthorizeUrl,
   exchangeCodeForTokens,
   fetchAccessibleResources,
-  REDIRECT_URI,
+  redirectUri,
+  CALLBACK_PORTS,
 } from "./oauth";
+
+// The CLI fallback always uses the first registered callback port. Unlike the
+// in-process auth server it doesn't try the second port — if 47823 is busy the
+// user is told, which is fine for a one-off manual command.
+const REDIRECT_URI = redirectUri(CALLBACK_PORTS[0]);
 
 // Run by hand (`npm run auth`), never launched by Zed/the LSP process. Zed
 // manages the language server's lifecycle and stdio, which makes it a bad
@@ -34,7 +40,7 @@ async function main(): Promise<void> {
     const creds = await getOrPromptAppCredentials(rl);
 
     const state = crypto.randomBytes(16).toString("hex");
-    const authorizeUrl = buildAuthorizeUrl(creds.clientId, state);
+    const authorizeUrl = buildAuthorizeUrl(creds.clientId, state, REDIRECT_URI);
 
     // Start listening before printing the URL, so the redirect always has
     // somewhere to land.
@@ -51,7 +57,7 @@ async function main(): Promise<void> {
     const code = await callback;
 
     console.log("\nGot the code. Exchanging for tokens...");
-    const tokenResponse = await exchangeCodeForTokens(creds, code);
+    const tokenResponse = await exchangeCodeForTokens(creds, code, REDIRECT_URI);
     if (!tokenResponse.refresh_token) {
       throw new Error(
         "Atlassian didn't return a refresh_token — check that offline_access is in the scopes for this app.",
